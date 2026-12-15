@@ -19,6 +19,9 @@ repositories {
 }
 
 dependencies {
+	testImplementation 'junit:junit:4.13.2'
+	testImplementation 'org.mockito:mockito-core:5.20.0'
+
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
 	implementation "com.google.code.findbugs:jsr305:3.0.2"
@@ -72,6 +75,10 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
 	it.options.encoding = "UTF-8"
 	it.options.release = 25
+}
+
+test {
+	useJUnit()
 }
 
 tasks.withType(AbstractArchiveTask).configureEach {

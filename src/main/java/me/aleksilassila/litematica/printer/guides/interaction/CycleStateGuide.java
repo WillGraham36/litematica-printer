@@ -1,7 +1,9 @@
 package me.aleksilassila.litematica.printer.guides.interaction;
 
 import me.aleksilassila.litematica.printer.SchematicBlockState;
+import me.aleksilassila.litematica.printer.implementation.actions.InteractActionImpl;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,7 +28,8 @@ public class CycleStateGuide extends InteractionGuide {
         if (!super.canExecute(player))
             return false;
 
-        return targetState.getBlock() == currentState.getBlock();
+        return targetState.getBlock() == currentState.getBlock()
+                && InteractActionImpl.canUseForInteraction(player.getItemInHand(InteractionHand.MAIN_HAND), ItemStack.EMPTY);
     }
 
     @Override

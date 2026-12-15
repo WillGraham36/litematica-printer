@@ -96,7 +96,7 @@ abstract public class PlacementGuide extends Guide
         }
 
 		BlockPlaceContext ctx = getPlacementContext(player);
-        if (ctx == null || !ctx.canPlace())
+        if (ctx == null || !state.blockPos.equals(ctx.getClickedPos()) || !ctx.canPlace())
         {
             return false;
         }
@@ -111,7 +111,7 @@ abstract public class PlacementGuide extends Guide
 				.orElse(targetState.getBlock())
 				.getStateForPlacement(ctx);
 
-		if (resultState != null)
+		if (resultState != null && matchesPlacement(ctx, resultState))
 		{
             if (!resultState.canSurvive(state.world, state.blockPos))
             {
@@ -125,6 +125,11 @@ abstract public class PlacementGuide extends Guide
 		}
 	}
 
+	protected boolean matchesPlacement(BlockPlaceContext ctx, BlockState resultState)
+	{
+		return resultState.getBlock() == targetState.getBlock();
+	}
+
 	@Override
 	public @Nonnull List<Action> execute(LocalPlayer player)
 	{
@@ -136,7 +141,7 @@ abstract public class PlacementGuide extends Guide
             return actions;
         }
 		actions.add(new PrepareAction(ctx));
-		actions.add(new InteractActionImpl(ctx));
+		actions.add(new InteractActionImpl(ctx, state));
         if (ctx.shouldSneak)
         {
             actions.add(new ReleaseShiftAction());

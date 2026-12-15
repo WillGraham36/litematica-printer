@@ -17,7 +17,9 @@ public class Guides {
     }
 
     static {
-        // registerGuide(SkipGuide.class, AbstractSignBlock.class, SkullBlock.class, BannerBlock.class);
+        // Buckets raycast from the player instead of using the printer's block hit.
+        registerGuide(SkipGuide.class, LiquidBlock.class);
+        registerGuide(WallGuide.class, WallBlock.class);
 
         registerGuide(RotatingBlockGuide.class, AbstractSkullBlock.class, SignBlock.class, AbstractBannerBlock.class);
         registerGuide(SlabGuide.class, SlabBlock.class);
