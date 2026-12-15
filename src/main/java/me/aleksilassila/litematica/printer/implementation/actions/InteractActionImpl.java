@@ -6,11 +6,14 @@ import me.aleksilassila.litematica.printer.actions.InteractAction;
 import me.aleksilassila.litematica.printer.implementation.PrinterPlacementContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -32,8 +35,9 @@ public class InteractActionImpl extends InteractAction {
         if (held.getItem() instanceof BucketItem) return false;
         if (!required.isEmpty()) return ItemStack.isSameItem(held, required);
 
-        // State cycling leaves the previous item selected. Never let it place a wall.
-        return !(held.getItem() instanceof BlockItem item && item.getBlock() instanceof WallBlock);
+        // State cycling leaves the previous item selected.
+        return !(held.getItem() instanceof BlockItem item
+                && (item.getBlock() instanceof WallBlock || item.getBlock() instanceof SlabBlock));
     }
 
     @Override
@@ -55,6 +59,13 @@ public class InteractActionImpl extends InteractAction {
             }
             BlockPlaceContext live = new BlockPlaceContext(player, hand, held, hitResult);
             if (!placement.blockPos.equals(live.getClickedPos()) || !live.canPlace()) return;
+
+            // A survival stack can carry a block-state override absent from the pick stack.
+            if (placement.targetState.getBlock() instanceof SlabBlock slab) {
+                var overrides = held.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
+                var predicted = slab.getStateForPlacement(live);
+                if (predicted == null || overrides.apply(predicted) != predicted) return;
+            }
         }
 
         // A PASS is not permission to use the held item at the player's crosshair.

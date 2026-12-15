@@ -52,8 +52,7 @@ public class Guides {
                 DoorBlock.class, FenceGateBlock.class, TrapDoorBlock.class,
                 LeverBlock.class,
                 RepeaterBlock.class, ComparatorBlock.class, NoteBlock.class);
-        registerGuide(BlockReplacementGuide.class, SnowLayerBlock.class, SeaPickleBlock.class, CandleBlock.class,
-                SlabBlock.class);
+        registerGuide(BlockReplacementGuide.class, SnowLayerBlock.class, SeaPickleBlock.class, CandleBlock.class);
         registerGuide(LogGuide.class);
         registerGuide(LogStrippingGuide.class);
         registerGuide(GuesserGuide.class);
